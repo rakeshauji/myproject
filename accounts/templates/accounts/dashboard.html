@@ -1,0 +1,494 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a3a 50%, #0f0f23 100%);
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Animated background particles */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, rgba(16, 185, 129, 0.15) 0%, transparent 50%);
+    animation: float 25s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-25px) scale(1.05); }
+}
+
+.dashboard-wrapper { 
+    display: flex; 
+    min-height: 100vh; 
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 280px;
+    background: rgba(15, 15, 35, 0.98);
+    backdrop-filter: blur(25px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 32px 0;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar { display: none; }
+
+.sidebar-header {
+    padding: 0 32px 40px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 32px;
+}
+
+.logo {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, #a855f7 0%, #3b82f6 50%, #8b5cf6 100%);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.4);
+    position: relative; overflow: hidden;
+    animation: pulse 2s infinite;
+}
+
+.logo::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: rotate(45deg);
+    animation: shine 4s infinite;
+}
+
+.logo i { font-size: 28px; color: white; z-index: 2; }
+
+.sidebar-header h3 {
+    font-size: 20px; font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+
+.sidebar-nav { padding: 0 24px; }
+
+.nav-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-radius: 16px;
+    font-weight: 500; font-size: 15px;
+    margin-bottom: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.nav-item i { width: 20px; font-size: 18px; }
+
+.nav-item:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(8px);
+}
+
+.nav-item.active {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
+    color: white;
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.3);
+}
+
+.logout {
+    margin-top: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logout:hover {
+    background: rgba(231, 76, 60, 0.2);
+    border-color: rgba(231, 76, 60, 0.4);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 280px;
+    flex: 1;
+    padding: 32px;
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header h1 {
+    font-size: 32px; font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.user-info {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.user-info:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.user-info i { font-size: 24px; color: #a855f7; }
+
+.user-info span { font-weight: 600; font-size: 15px; }
+
+/* STATS GRID */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 32px 28px;
+    display: flex; align-items: center; gap: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative; overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    opacity: 0; transition: opacity 0.3s ease;
+}
+
+.stat-card:hover::before { opacity: 1; }
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+.stat-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+}
+
+.stat-info h3 {
+    font-size: 32px; font-weight: 800;
+    margin-bottom: 4px; line-height: 1.2;
+}
+
+.stat-info p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px; font-weight: 500; margin: 0;
+}
+
+/* STAT COLORS */
+.stat-card.purple .stat-icon {
+    background: linear-gradient(135deg, #a855f7, #8b5cf6);
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+}
+.stat-card.purple::before { background: linear-gradient(90deg, #a855f7, #8b5cf6); }
+
+.stat-card.blue .stat-icon {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+}
+.stat-card.blue::before { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+
+.stat-card.green .stat-icon {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+}
+.stat-card.green::before { background: linear-gradient(90deg, #10b981, #059669); }
+
+.stat-card.orange .stat-icon {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+}
+.stat-card.orange::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+/* WELCOME CARD */
+.welcome-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.welcome-card h2 {
+    font-size: 28px; font-weight: 700;
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+}
+
+.welcome-card p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px; line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.quick-actions {
+    display: flex; gap: 16px;
+    flex-wrap: wrap; justify-content: center;
+}
+
+.btn {
+    padding: 16px 28px;
+    border: none; border-radius: 16px;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex; align-items: center; gap: 12px;
+}
+
+.btn i { font-size: 18px; }
+
+.btn.primary {
+    background: linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%);
+    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.3);
+    color: white;
+}
+
+.btn.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.4);
+}
+
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(15px);
+}
+
+.btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ANIMATIONS */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .sidebar { transform: translateX(-100%); }
+    .main-content { margin-left: 0; }
+    .sidebar.active { transform: translateX(0); }
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr); /* tablet */
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid { 
+        grid-template-columns: 1fr; /* mobile */
+    }
+    .quick-actions { 
+        flex-direction: column; 
+        align-items: stretch; 
+    }
+    .btn { 
+        justify-content: center; 
+    }
+}
+
+</style>
+
+<div class="dashboard-wrapper">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h3>Dashboard</h3>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+
+           <a href="{% url 'logout' %}" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Welcome to Dashboard</h1>
+
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>
+    Hello, 
+    {% if request.user.first_name %}
+        {{ request.user.first_name }}
+    {% else %}
+        {{ request.user.username }}
+    {% endif %}
+</span>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+
+            <div class="stat-card purple">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div>
+                    <h3>1,234</h3>
+                    <p>Total Users</p>
+                </div>
+            </div>
+
+            <div class="stat-card blue">
+                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                <div>
+                    <h3>89%</h3>
+                    <p>Growth</p>
+                </div>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                <div>
+                    <h3>$12,456</h3>
+                    <p>Revenue</p>
+                </div>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                <div>
+                    <h3>95%</h3>
+                    <p>Tasks</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- WELCOME BOX -->
+        <div class="welcome-card">
+            <h2>
+    Hello, 
+    {% if request.user.first_name %}
+        {{ request.user.first_name }}
+    {% else %}
+        {{ request.user.username }}
+    {% endif %}
+    !
+</h2>
+            <p>Welcome back! Manage your dashboard easily.</p>
+
+            <div class="quick-actions">
+                <button class="btn primary">
+                    <i class="fas fa-plus"></i> New Project
+                </button>
+
+                <button class="btn secondary">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Mobile menu toggle (optional)
+    const sidebar = document.querySelector('.sidebar');
+    document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && !sidebar.contains(e.target) && !e.target.closest('.menu-toggle')) {
+            sidebar.classList.remove('active');
+        }
+    });
+</script>
+
+</body>
+</html>

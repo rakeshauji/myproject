@@ -1,0 +1,265 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify OTP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 36px 28px;
+            border-radius: 12px;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .logo-section {
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            width: 52px;
+            height: 52px;
+            background: #1db954;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 22px;
+            color: white;
+            box-shadow: 0 6px 20px rgba(29, 185, 84, 0.4);
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        .otp-input-container {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 12px;
+            background: #fff;
+            height: 56px;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1db954;
+            box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            height: 48px;
+            transition: all 0.2s ease;
+            letter-spacing: -0.01em;
+        }
+
+        .verify-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(29, 185, 84, 0.4);
+        }
+
+        .resend-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .resend-text {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .resend-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1db954;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .resend-link.active {
+            opacity: 1;
+            pointer-events: auto;
+            background: rgba(29, 185, 84, 0.1);
+        }
+
+        .resend-link.active:hover {
+            background: rgba(29, 185, 84, 0.2);
+        }
+
+        .timer {
+            margin-top: 12px;
+            color: #9ca3af;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .timer span {
+            color: #1db954;
+            font-weight: 700;
+        }
+
+        .popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            color: #fff;
+            z-index: 9999;
+            font-weight: 600;
+            font-size: 13px;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @media (max-width: 480px) {
+            .box { padding: 28px 20px; margin: 0; }
+            h2 { font-size: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="popup {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="box">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-shield-check"></i>
+                </div>
+                <h2>Verify OTP</h2>
+                <p class="subtitle">Enter the 6-digit code sent to your email</p>
+            </div>
+
+            <form method="POST" id="otpForm">
+                {% csrf_token %}
+                <div class="otp-input-container">
+                    <input type="text" name="otp" placeholder="000000" maxlength="6" required autocomplete="one-time-code">
+                </div>
+                <button type="submit" class="verify-btn" id="verifyBtn">
+                    Verify Code
+                </button>
+            </form>
+
+            <div class="resend-section">
+                <div class="resend-text">Didn't receive the code?</div>
+                <a href="#" class="resend-link" id="resend-link">
+                    <i class="fas fa-redo"></i>
+                    Resend Code
+                </a>
+                <div class="timer" id="timer">Resend available in <span id="count">60</span>s</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let time = 60;
+        let count = document.getElementById("count");
+        let resendLink = document.getElementById("resend-link");
+        let timerEl = document.getElementById("timer");
+        let interval = setInterval(() => {
+            time--;
+            count.innerText = time;
+            if (time <= 0) {
+                clearInterval(interval);
+                timerEl.innerHTML = '<i class="fas fa-check-circle" style="color: #1db954;"></i> Ready to resend';
+                resendLink.classList.add("active");
+            }
+        }, 1000);
+
+        const otpInput = document.querySelector('input[name="otp"]');
+        otpInput.addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+        otpInput.addEventListener('keyup', function(e) {
+            if (this.value.length === 6) document.getElementById("otpForm").submit();
+        });
+        otpInput.focus();
+
+        setTimeout(() => {
+            document.querySelectorAll(".popup").forEach(p => p.style.display = "none");
+        }, 3000);
+    </script>
+</body>
+</html>

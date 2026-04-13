@@ -1,0 +1,71 @@
+{% load socialaccount %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Login</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background: linear-gradient(135deg,#1db954,#1ed760);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .box{
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            width:350px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            margin-bottom:10px;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:#1db954;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#17a74a;
+        }
+
+        .text{
+            font-size:14px;
+            color:gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Sign in with Google</h2>
+
+    <p class="text">
+        You are about to sign in using Google account
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn" type="submit">
+            Continue with Google
+        </button>
+    </form>
+</div>
+
+</body>
+</html>
